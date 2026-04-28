@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a0810">
+<title>Budapest · Les bons plans</title>
+<style>
+  :root {
+    --red:#C41230; --red-dim:rgba(196,18,48,.12); --green:#2A5C34; --gold:#C8922A;
+    --bg:#F7F4EF; --card:#fff; --text:#1a1a1a; --muted:#6b6b6b; --border:#ece6dc;
+    --shadow:0 2px 14px rgba(0,0,0,.07);
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
+
+  /* Header */
+  header{
+    background:linear-gradient(160deg,#1a0810 0%,#4a1020 48%,#152a18 100%);
+    color:#fff;padding:48px 20px 60px;text-align:center;
+  }
+  header .flag{font-size:40px;margin-bottom:8px}
+  header h1{font-size:clamp(26px,6vw,38px);font-weight:200;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+  header p{font-size:15px;opacity:.78;line-height:1.7;max-width:580px;margin:0 auto}
+  header .dates{font-size:13px;opacity:.55;margin-top:14px;letter-spacing:.05em}
+
+  /* Layout */
+  main{max-width:780px;margin:0 auto;padding:0 16px 80px}
+
+  /* Filters */
+  .filters{
+    position:sticky;top:0;z-index:10;
+    background:var(--bg);
+    padding:14px 0 10px;
+    margin-top:-22px;
+    border-bottom:1px solid var(--border);
+  }
+  .filters-inner{
+    display:flex;gap:8px;overflow-x:auto;padding:0 4px;
+    scrollbar-width:none;
+  }
+  .filters-inner::-webkit-scrollbar{display:none}
+  .filter-btn{
+    flex-shrink:0;padding:9px 16px;border-radius:50px;
+    border:1.5px solid var(--border);background:var(--card);
+    color:var(--text);font-size:13.5px;font-weight:500;cursor:pointer;
+    transition:all .15s;white-space:nowrap;
+  }
+  .filter-btn:hover{border-color:var(--red);color:var(--red)}
+  .filter-btn.active{background:var(--red);color:#fff;border-color:var(--red)}
+
+  /* Category section */
+  .cat-section{margin-top:32px}
+  .cat-title{
+    font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:14px;padding-left:4px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .cat-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+  /* Place card */
+  .place{
+    background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:18px 20px;margin-bottom:14px;
+  }
+  .place h2{font-size:18px;font-weight:700;margin-bottom:6px;line-height:1.3}
+  .place .meta{
+    font-size:12.5px;color:var(--muted);margin-bottom:12px;
+    display:flex;flex-wrap:wrap;gap:6px 12px;
+  }
+  .place .meta span{display:inline-flex;align-items:center;gap:4px}
+  .place .desc{font-size:14.5px;color:#333;margin-bottom:14px;line-height:1.6}
+  .place .avis{
+    background:#fafaf6;border-left:3px solid var(--gold);
+    padding:12px 14px;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.6;
+  }
+  .place .avis-label{
+    font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:6px;display:block;
+  }
+  .place a.map{
+    display:inline-block;margin-top:12px;font-size:13px;color:var(--green);
+    text-decoration:none;border-bottom:1.5px solid rgba(42,92,52,.3);
+    padding-bottom:1px;
+  }
+  .place a.map:hover{border-bottom-color:var(--green)}
+
+  /* Practical section */
+  .practical{
+    background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:22px 20px;margin-bottom:14px;
+  }
+  .practical h3{font-size:16px;font-weight:700;margin-bottom:8px;color:var(--red)}
+  .practical p{font-size:14.5px;line-height:1.65;margin-bottom:18px}
+  .practical p:last-child{margin-bottom:0}
+  .practical .lang-table{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;
+    font-size:14px;line-height:1.5;
+  }
+  .practical .lang-table .fr{color:var(--muted)}
+  .practical .lang-table .hu{font-weight:600}
+  .practical .lang-table .pron{font-size:12.5px;color:var(--muted);font-style:italic;display:block;margin-top:1px}
+  .practical .pron-note{
+    font-size:13px;color:var(--muted);font-style:italic;
+    margin-bottom:14px;padding:10px 12px;background:#fafaf6;border-radius:8px;
+  }
+
+  /* Footer */
+  footer{
+    text-align:center;padding:30px 20px;color:var(--muted);font-size:13px;
+    border-top:1px solid var(--border);margin-top:40px;
+  }
+
+  /* Hidden state */
+  .hidden{display:none}
+
+  /* Mobile tweaks */
+  @media (max-width:480px){
+    header{padding:36px 18px 50px}
+    .practical .lang-table{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="flag">🇭🇺</div>
+  <h1>Budapest</h1>
+  <p>Mes bons plans à partager après 5 jours sur place. Que les lieux où on est vraiment allées, avec ce qu'on en a pensé.</p>
+  <div class="dates">20 — 24 avril 2026</div>
+</header>
+
+<main>
+
+<div class="filters">
+  <div class="filters-inner" id="filters"></div>
+</div>
+
+<div id="content"></div>
+
+<footer>
+  Avril 2026
+</footer>
+
+</main>
+
+<script>
+const CATEGORIES = [
+  {id:'all', label:'Tout'},
+  {id:'food', label:'Restos'},
+  {id:'cafe', label:'Cafés & pâtisseries'},
+  {id:'night', label:'Sortir le soir'},
+  {id:'baths', label:'Bains'},
+  {id:'walk', label:'Balades'},
+  {id:'visual', label:'Coups de cœur visuels'},
+  {id:'special', label:'Expériences à part'},
+  {id:'practical', label:'Bon à savoir'},
+];
+
+const PLACES = [
+  // ─── BAINS ───
+  {
+    cat:'baths', name:'Rudas Thermal Baths', address:'Döbrentei tér 9',
+    meta:['~30€ (rooftop)','XVIᵉ siècle','Réservation conseillée'],
+    desc:`Bains ottomans du XVIᵉ siècle (1550, sous le pacha Sokollu Mustafa). Bassins intérieurs sous coupole + hammam + rooftop ajouté plus récemment avec vue Danube.`,
+    avis:`La partie intérieure vaut largement le détour. Bassins médicinaux sous la coupole, ambiance, c'est ça la vraie expérience. Et fais le hammam avec le saut d'eau froide avant et après, ça change tout. Le rooftop est saturé de touristes (aucun Hongrois, que des Français, serrés comme des sardines), mais une fois que t'as une place, la vue sur le Danube est magique. Faut quand même y monter. Vise le coucher de soleil si tu peux, on l'a raté à cause d'une réservation après et je le regrette.`,
+    map:'https://maps.google.com/?q=Rudas+Thermal+Baths+Budapest'
+  },
+  {
+    cat:'baths', name:'Lukács Thermal Baths', address:'Frankel Leó út 25-29',
+    meta:['~18€','1894','Très local'],
+    desc:`Bains de quartier sur des sources qui existent depuis le XIIIᵉ siècle, bâtiments de 1894. Très fréquenté par les locaux.`,
+    avis:`Accueil froid, on sent qu'ils n'aiment pas trop les touristes. La piscine extérieure était agréable au soleil, on a profité de ça. Le sauna était bondé, je n'en ai pas vraiment profité. Si tu fais un seul bain à Budapest, va à Rudas plutôt.`,
+    map:'https://maps.google.com/?q=Lukács+Thermal+Baths+Budapest'
+  },
+
+  // ─── RESTOS ───
+  {
+    cat:'food', name:'Mazel Tov', address:'Akácfa u. 47, District VII',
+    meta:['Méditerranéen-hongrois','Réservation obligatoire','💖'],
+    desc:`Méditerranéen-hongrois dans le quartier juif. Cour intérieure couverte avec guirlandes et plantes, cadre romantique.`,
+    avis:`Topissime, vraiment. Bouffe extra, cadre magnifique, accueil au top. Le poulet-risotto que j'ai pris était à tomber. On y était pour fêter deux anniversaires dans la semaine et ils nous ont offert les desserts avec une petite bougie en plus. Si tu fêtes quelque chose à Budapest, c'est là.`,
+    map:'https://maps.google.com/?q=Mazel+Tov+Budapest'
+  },
+  {
+    cat:'food', name:'Fekete Holló', address:'Castle District',
+    meta:['Hongrois traditionnel','Cave médiévale','Réservation conseillée'],
+    desc:`Cuisine hongroise traditionnelle dans une cave médiévale voûtée du quartier du château. Catfish paprikash, pörkölt, goulash.`,
+    avis:`Très bonne adresse. Mon goulash ressemblait plus à un bœuf bourguignon qu'au goulash que j'avais mangé à Prague l'année dernière (différent mais très bon). Service au top, les serveurs expliquent bien le menu quand on leur demande. Très satisfaite du repas et de l'accueil.`,
+    map:'https://maps.google.com/?q=Fekete+Holló+Budapest'
+  },
+  {
+    cat:'food', name:'Frici Papa', address:'Király u. 55',
+    meta:['Hongrois pas cher','Pas de réservation','Familial'],
+    desc:`Cuisine hongroise pas chère et copieuse, dans le quartier juif. Pas de réservation.`,
+    avis:`On l'avait trouvé sur un TikTok portugais et on s'est retrouvées entourées de Portugais. Bonne ambiance familiale, très bon repas. Petit warning : les frites ont exactement le goût des potatoes McDo, autant prendre le riz aux petits pois.`,
+    map:'https://maps.google.com/?q=Frici+Papa+Budapest'
+  },
+  {
+    cat:'food', name:'Kádár Étkezde', address:'District VII',
+    meta:['Cantine hongroise','Service du midi uniquement','Arriver tôt'],
+    desc:`Cantine hongroise traditionnelle, nappes à carreaux. Poulet paprikás, plats du jour. Service du midi uniquement, arriver tôt. Réservation conseillée.`,
+    avis:`Bonne adresse. J'ai mangé du porc avec une sauce aux légumes et à la moutarde, accompagné d'une boule de pain. Mélange de locaux et de touristes, bon accueil.`,
+    map:'https://maps.google.com/?q=Kádár+Étkezde+Budapest'
+  },
+  {
+    cat:'food', name:'Street Food Karaván', address:'Kazinczy u. 18',
+    meta:['8 food trucks','Lángos','Pas de réservation'],
+    desc:`Cour avec 8 food trucks dans le quartier juif. Lángos, burgers, cuisine hongroise sur le pouce. Ambiance décontractée.`,
+    avis:`On a adoré les lángos, c'est pour ça qu'on y est retournées. Ambiance chill le midi, plus festive le soir. Les mocktails sont bien préparés, et apparemment les cocktails sont bien chargés (à vérifier si tu bois).`,
+    map:'https://maps.google.com/?q=Street+Food+Karav%C3%A1n+Budapest'
+  },
+  {
+    cat:'food', name:'Dorado Café', address:'Dohány utca 13',
+    meta:['Petit-déj','Café excellent','Pas de réservation'],
+    desc:`Café/breakfast lounge, à 5 min de LuggageHero.`,
+    avis:`Très bon café. On avait demandé du sirop pour un café au lait, le serveur a répondu "pas besoin, notre café est bon", et il n'avait pas tort. On n'a pas mangé mais les pâtisseries en vitrine étaient appétissantes. Ambiance chill, idéal pour se poser un peu avant de démarrer la journée.`,
+    map:'https://maps.google.com/?q=Dorado+Café+Dohány+utca+Budapest'
+  },
+  {
+    cat:'food', name:'2D Café', address:'Budapest',
+    meta:['Décor BD noir & blanc','Fluffy pancakes','Très Insta'],
+    desc:`Café au décor entièrement peint en noir et blanc, effet 2D cartoon comme si on était entré dans une BD. Connu pour ses pancakes japonais (fluffy pancakes) et son côté très Instagram.`,
+    avis:`La seule chose non-hongroise qu'on a mangée de la semaine, et un délice. Pancakes top, boissons aussi. Mention spéciale pour le thé glacé jasmin-passion.`,
+    map:'https://maps.google.com/?q=2D+Café+Budapest'
+  },
+
+  // ─── CAFÉS & PÂTISSERIES ───
+  {
+    cat:'cafe', name:'New York Café', address:'Erzsébet krt. 9-11',
+    meta:['Baroque doré','15-25€/pers','Touristique'],
+    desc:`"Le café le plus beau du monde", baroque doré, ouvert en 1894. Restauré en 2006 après 20M€ de travaux. Le Dobos Torte (gâteau caramel hongrois) est l'institution maison.`,
+    avis:`Ça vaut le coup pour le décor, pas pour la bouffe. La tarte Dobos n'était pas du jour à mon avis, et les prix sont exorbitants. On n'a pas fait longtemps la queue. Vas-y pour les yeux, prends juste un café et savoure le lieu.`,
+    map:'https://maps.google.com/?q=New+York+Kávéház+Budapest'
+  },
+  {
+    cat:'cafe', name:'Kurtissimo (chimney cake)', address:'Près d\'Anker köz, District VI',
+    meta:['Kürtőskalács','Spécialité hongroise','À emporter'],
+    desc:`Stand spécialisé en kürtőskalács (chimney cake). Pâte enroulée autour d'un cylindre, cuite, roulée dans du sucre + parfum au choix.`,
+    avis:`Une merveille. J'ai pris le classique sucre-cannelle et c'était parfait. Je déconseille de le farcir, c'est meilleur nature pour vraiment goûter la pâte.`,
+    map:'https://maps.google.com/?q=Kurtissimo+Budapest+Anker+köz'
+  },
+  {
+    cat:'cafe', name:'Lángos sucré', address:'1ᵉʳ étage du Grand Marché Central',
+    meta:['Pâtisserie de rue','Sucré au choix','Plaisir coupable'],
+    desc:`Au 1ᵉʳ étage du Grand Marché Central, plusieurs stands de lángos. Version sucrée (sucre, Nutella, miel, cannelle...) en alternative au lángos salé classique (crème fraîche + fromage).`,
+    avis:`On a pris Nutella, on avait l'impression de manger des churros. Je regrette un peu de ne pas avoir pris juste sucre (mon indice glycémique a fait un bond du tonnerre), mais zéro regret côté plaisir.`,
+    map:'https://maps.google.com/?q=Great+Market+Hall+Budapest'
+  },
+
+  // ─── SORTIR LE SOIR ───
+  {
+    cat:'night', name:'Leo Rooftop', address:'Clark Ádám tér 1',
+    meta:['Rooftop','Vue Danube nocturne','Réservation conseillée','💖'],
+    desc:`Bar rooftop avec vue nocturne sur le Danube, le Pont des Chaînes et le Parlement illuminé. Cocktails, ambiance lounge, ouvert jusqu'à minuit.`,
+    avis:`Trop bien. Vue incroyable, accueil exceptionnel, et le faux gin-to qu'on m'a préparé était excellent (top adresse pour les non-buveurs aussi). Réserve, ça vaut le coup.`,
+    map:'https://maps.google.com/?q=Leo+Rooftop+Budapest'
+  },
+  {
+    cat:'night', name:'Szimpla Kert', address:'Kazinczy u. 14, District VII',
+    meta:['Premier ruin bar du monde','Entrée libre','Dès 15h'],
+    desc:`Premier ruin bar du monde, ouvert en 2002 dans une usine abandonnée du quartier juif. Décor récup, néons, mobilier dépareillé, ambiance brouhaha.`,
+    avis:`Endroit hyper stylé, bonne ambiance. On y était pour l'apéro, pas trop de monde à cette heure-là. Un peu trop bruyant à mon goût quand ça se remplit, mais ça reste un passage obligé pour le décor et l'esprit du lieu.`,
+    map:'https://maps.google.com/?q=Szimpla+Kert+Budapest'
+  },
+  {
+    cat:'night', name:'Twentysix Budapest', address:'Király u. 26',
+    meta:['Jungle tropicale','Méditerranéen','Réservation requise'],
+    desc:`Bar/restaurant méditerranéen au décor de jungle tropicale, plantes partout, verrière. Quartier juif.`,
+    avis:`Beau et bon, mais pas indispensable. Ça fait doublon avec Mazel Tov qui est nettement mieux dans le même registre. Si tu n'as qu'un dîner "cadre stylé" à Budapest, prends Mazel Tov, et garde tes autres soirs pour des restos typiquement hongrois, c'est ce qui vaut le détour.`,
+    map:'https://maps.google.com/?q=Twentysix+Budapest'
+  },
+  {
+    cat:'night', name:'For Sale Pub', address:'Vámház körút 2, District V',
+    meta:['Cacahuètes par terre','Musique live','Jusqu\'à 1h'],
+    desc:`Pub atypique près du Grand Marché. Cacahuètes gratuites à jeter par terre, murs entièrement couverts de petits papiers laissés par les clients depuis des années. Bonne Guinness. Musique live après 20h.`,
+    avis:`Sympa mais pas indispensable. L'ambiance avec la musique live fait plus bar de jazz que pub. Un verre et ça suffit. Décor cool à voir au moins une fois pour les cacahuètes par terre et les murs couverts de papiers.`,
+    map:'https://maps.google.com/?q=For+Sale+Pub+Budapest'
+  },
+
+  // ─── BALADES ───
+  {
+    cat:'walk', name:'Castle Hill (Buda)', address:'Côté Buda',
+    meta:['Demi-journée','Vue panoramique','À pied'],
+    desc:`Quartier du château côté Buda. On y traverse à pied via le Pont des Chaînes (vues sur le Danube et les lions de pierre), puis on monte vers Buda Castle (Palais Royal, fontaine Matthias), Sándor Palace (résidence présidentielle, relève de la garde à l'heure pile), Fisherman's Bastion (le spot photo iconique), Matthias Church (toit aux tuiles vernissées) et la Vienna Gate (porte médiévale plus tranquille).`,
+    avis:`Balade superbe, vue époustouflante sur le Danube et Pest depuis là-haut. On a visité l'intérieur de la Matthias Church (~10€), ça vaut le coup. Pour monter, skip le funiculaire payant et cherche l'ascenseur un peu plus loin, on l'a trouvé gratuitement.`,
+    map:'https://maps.google.com/?q=Buda+Castle+Hill'
+  },
+  {
+    cat:'walk', name:'Margaret Island', address:'Au milieu du Danube',
+    meta:['2,5 km piéton','Verdure','Accès libre','💖'],
+    desc:`Île de 2,5 km entièrement piétonne entre Buda et Pest. Roseraie, allée de platanes, ruines du couvent dominicain, château d'eau Art Nouveau de 1911. Cerisiers et roses en floraison en avril.`,
+    avis:`Trop bien, une pause de verdure incroyable au milieu de la ville. On l'a traversée de long en large et on a adoré. À faire absolument si tu veux décompresser entre deux journées d'urbanité.`,
+    map:'https://maps.google.com/?q=Margaret+Island+Budapest'
+  },
+  {
+    cat:'walk', name:'Chasse aux Kolodko', address:'Partout dans Budapest',
+    meta:['40+ micro-sculptures','Activité ludique','Gratuit'],
+    desc:`Mihály Kolodko est un sculpteur ukrainien-hongrois qui dépose en douce des micro-sculptures (10-30 cm) un peu partout dans Budapest depuis 2016. Plus de 40 dans la ville, à chercher au sol, sur les ponts, dans les murs. Pour le repérage, l'app gratuite Kolodko Tracker liste les emplacements.`,
+    avis:`On n'a pas vraiment chassé, on en a croisé deux par hasard. Si tu aimes les chasses au trésor en mode urbex léger, ça peut être une activité fun à faire avec des enfants ou pour pimenter une balade.`,
+    map:'https://maps.google.com/?q=Kolodko+sculptures+Budapest'
+  },
+
+  // ─── COUPS DE CŒUR VISUELS ───
+  {
+    cat:'visual', name:'Parlement (Országház)', address:'Kossuth tér',
+    meta:['Iconique','Extérieur libre','Visite intérieure payante'],
+    desc:`Le bâtiment le plus reconnaissable de Budapest, construit entre 1885 et 1904. 3ᵉ plus grand parlement du monde, 691 pièces, 96 mètres de haut (en référence à 896, l'année de fondation de la Hongrie). Visite intérieure payante avec les joyaux de la couronne. Extérieur libre.`,
+    avis:`Peu importe l'angle, c'est beau. Depuis Kossuth tér, depuis Buda Castle, depuis le Danube en croisière, illuminé de nuit, on l'a vu sous toutes les coutures et il en jette à chaque fois. À voir absolument même sans visite intérieure.`,
+    map:'https://maps.google.com/?q=Hungarian+Parliament+Budapest'
+  },
+  {
+    cat:'visual', name:'Párisi Udvar', address:'Centre de Pest',
+    meta:['Art Nouveau (1909)','Entrée libre','💖'],
+    desc:`Passage couvert Art Nouveau de 1909, en plein centre de Pest. Plafond en vitraux, mosaïques, carreaux Zsolnay, escaliers sculptés. Aujourd'hui hôtel de luxe mais le passage reste accessible librement.`,
+    avis:`Tellement beau à l'intérieur. C'est devenu mon rêve de passer une nuit dans l'hôtel. Entrée libre, à voir absolument même si tu n'as que 5 minutes.`,
+    map:'https://maps.google.com/?q=Párisi+Udvar+Budapest'
+  },
+  {
+    cat:'visual', name:'Lune (Piarista köz)', address:'Piarista köz',
+    meta:['Installation permanente','Gratuit','24h/24'],
+    desc:`Réplique géante de la Lune installée en permanence dans une ruelle (Piarista köz), tout près du Danube. Œuvre d'art urbaine, accessible à toute heure.`,
+    avis:`Moi qui adore la lune de base, j'ai été gâtée. Pause de 5 minutes seulement mais c'est impressionnant. Bonus : il suffit de choisir le bon angle pour avoir une photo sans aucun autre touriste dessus.`,
+    map:'https://maps.google.com/?q=Piarista+köz+Budapest'
+  },
+  {
+    cat:'visual', name:'Shoes on the Danube', address:'Berge du Danube',
+    meta:['Mémorial','Gratuit','24h/24'],
+    desc:`Mémorial créé en 2005 par Can Togay et Gyula Pauer. 60 paires de chaussures en fonte sur la berge du Danube, en hommage aux Juifs fusillés par les Croix Fléchées en 1944-45 et jetés dans le fleuve après avoir dû enlever leurs chaussures.`,
+    avis:`Hyper fort, j'avais la gorge serrée. À voir absolument. Une pause silencieuse au milieu d'un séjour, mais nécessaire.`,
+    map:'https://maps.google.com/?q=Shoes+on+the+Danube+Budapest'
+  },
+  {
+    cat:'visual', name:'Anker köz', address:'District VI',
+    meta:['Petite rue','Vue grande roue','Spot photo'],
+    desc:`Petite rue piétonne du quartier VI, mignonne et photogénique, avec une vue surprenante sur la grande roue de Budapest (Budapest Eye) qui apparaît au bout.`,
+    avis:`Ce qu'on a retenu du Marvel Walking Tour. Très mignonne, vue sur la grande roue, sympa pour quelques photos en passant. Pas une destination en soi, mais ça vaut un détour si tu es dans le coin.`,
+    map:'https://maps.google.com/?q=Anker+köz+Budapest'
+  },
+  {
+    cat:'visual', name:'Ervin Szabó Library', address:'Szabó Ervin tér 1',
+    meta:['Bibliothèque','Entrée gratuite','Lun-Ven 10h-20h'],
+    desc:`Bibliothèque publique installée dans un ancien hôtel particulier du comte Wenckheim (1887, donné à la ville en 1926). À l'étage, la Gold Room : stuc doré, lustres en cristal, boiseries sculptées du sol au plafond.`,
+    avis:`On n'a vu que l'entrée, on n'a pas accédé à la Gold Room (il faut probablement demander à l'accueil, on ne l'a pas fait et on regrette). Ce qu'on a vu était joli mais sans plus. Si tu y vas, demande explicitement à voir la salle dorée, sinon ça ne vaut pas vraiment le détour.`,
+    map:'https://maps.google.com/?q=Ervin+Szabó+Library+Budapest'
+  },
+
+  // ─── EXPÉRIENCES À PART ───
+  {
+    cat:'special', name:'Croisière Unlimited Prosecco & Beer', address:'Batthyányi Pier',
+    meta:['~70 min','~25€/pers','Boissons à volonté','💖'],
+    desc:`Croisière nocturne de ~70 min sur le Danube, au départ de Batthyányi Pier. Prosecco et bière à volonté inclus. Vue sur le Parlement illuminé, les ponts, les rives Buda et Pest.`,
+    avis:`Highlight du séjour. Hyper sympa de base de faire une croisière sur un fleuve, mais là ça valait vraiment le coup. Peu de monde sur notre créneau, visibilité au top. Conseil booking : prends le créneau de 19h sur GetYourGuide, c'est la bonne fenêtre de luminosité pour voir le Parlement s'allumer pendant la traversée. Astuce installation : monte à l'étage et installe-toi à droite, côté eau (pas côté quai), tu auras la meilleure vue pendant toute la croisière.`,
+    map:'https://maps.google.com/?q=Batthyányi+Pier+Budapest'
+  },
+  {
+    cat:'special', name:'Bory Castle + Székesfehérvár', address:'Székesfehérvár (~40 min en train)',
+    meta:['Demi-journée','Train + taxi','~5€ château'],
+    desc:`Train depuis Kelenföld jusqu'à Székesfehérvár (~40 min), puis taxi (~1500 HUF, ~5 min) jusqu'à Bory Castle. Château bâti entre 1923 et 1959 par le sculpteur Jenő Bory, seul avec ses étudiants, comme monument d'amour pour sa femme Ilona. Tours, terrasses panoramiques, centaines de statues et fresques de sa main. Centre-ville de Székesfehérvár ensuite : Romkert (ruines de la basilique royale médiévale), Fő utca (rue baroque pavée).`,
+    avis:`Belle journée mais demi-journée suffit. Le château se fait en 1h environ, on est restées à peine plus, on avait bien fait de ne pas y consacrer plus de temps. La vieille ville de Székesfehérvár est très mignonne, parfaite à faire à pied. On a mangé la meilleure saucisse de notre vie chez <strong>Fehérvári Delikát Pincebolt</strong> (à ne pas rater). Astuce : achète des saucisses sur place si tu veux en ramener à la maison.`,
+    map:'https://maps.google.com/?q=Bory+Castle+Székesfehérvár'
+  },
+  {
+    cat:'special', name:'Grand Marché Central (Nagycsarnok)', address:'Fővám tér 1-3',
+    meta:['1897','6h-17h','Souvenirs + street food'],
+    desc:`Le plus grand marché couvert de Budapest, ouvert en 1897. Charpente en fer signée Eiffel, tuiles Zsolnay sur le toit, restauré en 1994. Rez-de-chaussée : paprika, vin Tokaji, pálinka, broderies, chocolats Stuhmer, œufs peints. 1ᵉʳ étage : street food hongrois (lángos, chimney cake), souvenirs.`,
+    avis:`On a fini notre budget sur place, panier percé garanti. Astuce paprika : achète-le aux étals des bouchers au rez-de-chaussée, il est nettement moins cher que sur les stands souvenirs. À l'étage, plein de trésors (jouets en bois pour enfants, broderies, etc.), prévois de la marge.`,
+    map:'https://maps.google.com/?q=Great+Market+Hall+Budapest'
+  },
+];
+
+const PRACTICAL = {
+  cafe: {
+    title: 'Le café',
+    body: `Le café est délicieux partout à Budapest, à boire sur place. Pas besoin d'adresse particulière, même les petits bars de quartier servent un excellent espresso. Et écoute le serveur : pas besoin de sirop, leur café est bon nature.`
+  },
+  service: {
+    title: 'Frais de service au resto',
+    body: `Au restaurant, prévois un frais de service de 10 à 15% ajouté automatiquement à l'addition (il sert à payer les pourboires des serveurs entre autres). Mais le terminal CB te demandera quand même un pourboire en plus au moment de payer. Tu peux dire non sans gêne.`
+  },
+  transport: {
+    title: 'Transports — Budapest GO',
+    body: `L'app <strong>Budapest GO</strong> est indispensable : achat de tickets en ligne, plans de lignes, options 24h/72h. Métro, tram et bus partagent le même titre de transport. Le réseau est dense et fiable. Ticket simple ~1€.`
+  },
+  lang: [
+    {fr:'Bonjour', hu:'Helló', pron:'heh-loh'},
+    {fr:'Au revoir', hu:'Sziasztok', pron:'see-as-tok'},
+    {fr:'S\'il vous plaît', hu:'Kérem', pron:'kay-rem'},
+    {fr:'Merci', hu:'Köszönöm', pron:'ke-ce-neum'},
+    {fr:'Excusez-moi', hu:'Elnézést', pron:'el-neh-zesht'},
+    {fr:'Combien ?', hu:'Mennyibe kerül ?', pron:'men-yee-be keh-rool'},
+    {fr:'Toilettes ?', hu:'Hol van a fürdőszoba ?', pron:'hol van a fourdesoba'},
+    {fr:'Je ne comprends pas', hu:'Nem értem', pron:'nem air-tem'},
+    {fr:'C\'était délicieux !', hu:'Finom volt !', pron:'fee-nom volt'},
+    {fr:'Santé !', hu:'Egészségedre !', pron:'egg-ace-shay-ged-reh'},
+  ]
+};
+
+// ─── RENDER ───
+let activeFilter = 'all';
+
+function renderFilters(){
+  const f = document.getElementById('filters');
+  f.innerHTML = CATEGORIES.map(c =>
+    `<button class="filter-btn ${c.id===activeFilter?'active':''}" data-cat="${c.id}">${c.label}</button>`
+  ).join('');
+  f.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.cat;
+      renderFilters();
+      renderContent();
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  });
+}
+
+function placeCard(p){
+  const metaHtml = p.meta.map(m => `<span>${m}</span>`).join('');
+  return `
+    <div class="place">
+      <h2>${p.name}</h2>
+      <div class="meta">${metaHtml}</div>
+      <div class="desc">${p.desc}</div>
+      <div class="avis"><span class="avis-label">Mon avis</span>${p.avis}</div>
+      <a class="map" href="${p.map}" target="_blank" rel="noopener">📍 ${p.address} — voir sur la carte</a>
+    </div>
+  `;
+}
+
+function categorySection(catId, label, places){
+  if(places.length === 0) return '';
+  return `
+    <div class="cat-section">
+      <h3 class="cat-title">${label}</h3>
+      ${places.map(placeCard).join('')}
+    </div>
+  `;
+}
+
+function practicalSection(){
+  const langRows = PRACTICAL.lang.map(l =>
+    `<div><span class="fr">${l.fr}</span><br><span class="hu">${l.hu}</span><span class="pron">${l.pron}</span></div>`
+  ).join('');
+  return `
+    <div class="cat-section">
+      <h3 class="cat-title">Bon à savoir</h3>
+      <div class="practical">
+        <h3>${PRACTICAL.cafe.title}</h3>
+        <p>${PRACTICAL.cafe.body}</p>
+      </div>
+      <div class="practical">
+        <h3>${PRACTICAL.service.title}</h3>
+        <p>${PRACTICAL.service.body}</p>
+      </div>
+      <div class="practical">
+        <h3>${PRACTICAL.transport.title}</h3>
+        <p>${PRACTICAL.transport.body}</p>
+      </div>
+      <div class="practical">
+        <h3>Quelques mots hongrois utiles</h3>
+        <p class="pron-note">"Budapest" se prononce <strong>BoudaPESCHT</strong>.</p>
+        <div class="lang-table">${langRows}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderContent(){
+  const c = document.getElementById('content');
+  if(activeFilter === 'practical'){
+    c.innerHTML = practicalSection();
+    return;
+  }
+  if(activeFilter === 'all'){
+    let html = '';
+    CATEGORIES.filter(c => c.id !== 'all' && c.id !== 'practical').forEach(cat => {
+      const items = PLACES.filter(p => p.cat === cat.id);
+      html += categorySection(cat.id, cat.label, items);
+    });
+    html += practicalSection();
+    c.innerHTML = html;
+  } else {
+    const cat = CATEGORIES.find(x => x.id === activeFilter);
+    const items = PLACES.filter(p => p.cat === activeFilter);
+    c.innerHTML = categorySection(cat.id, cat.label, items);
+  }
+}
+
+renderFilters();
+renderContent();
+</script>
+
+</body>
+</html>
